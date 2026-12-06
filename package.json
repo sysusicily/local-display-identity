@@ -46,9 +46,9 @@
     "build": "tsc -p tsconfig.json && tsdown",
     "test": "vitest run"
   },
-  "dependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.2",
-    "@deepseek-ai/schemastery": "3.20.0-alpha.2"
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0-alpha.2",
+    "@deepseek-ai/schemastery": "~3.20.0-alpha.2"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
