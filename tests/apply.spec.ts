@@ -20,7 +20,7 @@ it('uses the English title Display identity', () => {
   expect(manifest.dsh.bundle.patch).toBe('./cordis.patch.yml')
   expect(manifest.dsh.client).toMatchObject({ platform: 'web', immediately: true })
   expect(manifest.dsh.client.inject).toContain('@deepseek-ai/dsh-client-ui-settings-general')
-  expect(manifest.engines?.dsh).toBeUndefined()
+  expect(manifest.engines?.dsh).toBe('>=0.2.2-rc.5 <0.4.0')
   const patch = readFileSync('cordis.patch.yml', 'utf8')
   expect(patch).toContain('id: display-identity')
   expect(patch).toContain("name: '@local/display-identity'")
