@@ -22,7 +22,7 @@
 
 未登录时侧栏保持未登录外观，设置分区仍可编辑。配置保存在当前 profile 中，修改时不重启插件。禁用或卸载插件后，侧栏和账号卡回到平台资料。
 
-当前页面里，插件直接改已登录的侧栏启动器和账号卡。宿主若另行读取 `accountDisplayMask`，两边用的是同一套昵称和头像。声明的宿主范围是 `engines.dsh`：`>=0.2.2-rc.5 <0.4.0`。
+当前页面里，插件直接改已登录的侧栏启动器和账号卡。宿主若另行读取 `accountDisplayMask`，两边用的是同一套昵称和头像。声明的宿主范围是 `engines.dsh`：`>=0.2.2-rc.5`。
 
 ## 开发与打包
 
@@ -43,7 +43,7 @@ pnpm run build
 pnpm pack
 ```
 
-产物是当前目录下的 `local-display-identity-0.0.1.tgz`。
+产物是当前目录下的 `local-display-identity-0.0.2.tgz`。
 
 ## 安装
 
@@ -58,7 +58,7 @@ pnpm dsh plugin --profile <profile> add /path/to/local-display-identity
 从打包文件安装：
 
 ```bash
-pnpm dsh plugin --profile <profile> add /path/to/local-display-identity-0.0.1.tgz
+pnpm dsh plugin --profile <profile> add /path/to/local-display-identity-0.0.2.tgz
 ```
 
 Web 常用 profile 名自定，装完后启动：

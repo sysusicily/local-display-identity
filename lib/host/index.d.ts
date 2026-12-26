@@ -2,7 +2,7 @@
  * Host configuration for the local display identity.
  * The client paints the signed-in sidebar and account card from these values.
  * It also publishes `accountDisplayMask` for a host that renders the mask itself.
- * package.json declares `engines.dsh` as `>=0.2.2-rc.5 <0.4.0`.
+ * package.json declares `engines.dsh` as `>=0.2.2-rc.5`.
  */
 import type { Context } from '@deepseek-ai/cordis';
 import z from '@deepseek-ai/schemastery';
