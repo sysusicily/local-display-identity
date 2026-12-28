@@ -1,92 +1,165 @@
-# 展示身份
+<div align="center">
+  <img src="./icon.svg" alt="Display Identity Logo" width="72" height="72" />
+  <h1>Display Identity (<code>local-display-identity</code>)</h1>
+  <p><strong>Mask your real name and avatar in DeepSeek Harness with a local nickname and picture — built for screen sharing, livestreams, and product demos without touching your account, balance, or sign-in state.</strong></p>
 
-`@local/display-identity` 是 deepseek-harness 插件。在设置里配置一套本机昵称和头像，用来替换已登录账号在侧栏启动器和设置「账号」页身份卡上的真实头像和昵称。桌面客户端和 Web 共用这一份配置。
+  <p>
+    <a href="#-quick-start"><strong>Quick Start</strong></a> ·
+    <a href="./README_CN.md">简体中文</a> ·
+    <a href="https://github.com/sysusicily/local-display-identity/issues">Report Bug</a> ·
+    <a href="https://github.com/sysusicily/local-display-identity/discussions">Discussions</a>
+  </p>
 
-默认关闭。打开之前，侧栏和账号卡仍显示平台资料。
+  <p>
+    <a href="https://github.com/sysusicily/local-display-identity/stargazers"><img src="https://img.shields.io/github/stars/sysusicily/local-display-identity?style=flat-square" alt="Stars" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-11654f?style=flat-square" alt="License: Apache-2.0" /></a>
+    <a href="https://github.com/sysusicily/local-display-identity/releases"><img src="https://img.shields.io/badge/version-0.0.2-0f8a6c?style=flat-square" alt="Version 0.0.2" /></a>
+    <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.5-3b5bdb?style=flat-square" alt="DSH >= 0.2.2-rc.5" />
+    <img src="https://img.shields.io/badge/Zero_Restart-Live_Toggle-7c3aed?style=flat-square" alt="Zero Restart Live Toggle" />
+  </p>
+</div>
 
-设置里的「展示身份」排在「账号」之后，包含：
+<div align="center">
+  <img src="./assets/screenshots/en/01-settings-display-identity.png" alt="Display Identity — Settings Panel with Live Sidebar Preview" width="100%" />
+</div>
 
-- 开关。已保存的昵称为空时不能打开。
-- 昵称。去掉首尾空白后为 1–32 个字符，不能换行。停止输入约 300ms 后写入，不需要单独保存。
-- 头像。只接受 PNG、JPEG、WebP，保存前裁成不超过 128px 的正方形。可以单独移除头像。
-- 侧栏预览。行高 44px、头像 24px、昵称 14px，并说明收起侧栏时只显示头像。
-- 恢复真实显示。关闭开关，并清空昵称和头像。
+---
 
-生效且已登录时：
+## ✨ Why Display Identity?
 
-- 展开的侧栏显示配置的头像和昵称；收起时只显示头像。
-- 账号卡的名字和头像同样换成这套展示身份。
-- 没有可用头像时用默认用户图标，不退回到联系方式。
-- 联系方式、余额、用量、充值和登录状态仍是平台数据。「账号信息」打开的平台页面也仍是真实资料。
-- 这段时间不再请求平台头像。
+Recording tutorials, presenting on Zoom, or streaming **DeepSeek Harness (DSH)** shouldn't leak your real name, phone number, or personal avatar. **Display Identity (`@local/display-identity`)** solves this cleanly:
 
-未登录时侧栏保持未登录外观，设置分区仍可编辑。配置保存在当前 profile 中，修改时不重启插件。禁用或卸载插件后，侧栏和账号卡回到平台资料。
+- ⚡ **Live Zero-Restart Toggle**: Flip **Use display identity** under **Settings → Display identity** to mask both the sidebar account launcher and Settings account card instantly—shared across Desktop and Web.
+- 🖼️ **Native Look, Not Ugly Blur Boxes**: Set any single-line nickname (1–32 chars, auto-saves 300ms after typing) and optional PNG/JPEG/WebP avatar (auto-cropped to ≤128px square) with a real-size sidebar preview (`44px` row, `24px` avatar, `14px` text).
+- 🔒 **Zero Platform Avatar Requests**: While active, DSH stops fetching your real platform avatar and falls back to a neutral user icon (never your email/phone) if no picture is set.
+- 💳 **Real Account Untouched**: Contact details, balance, usage, billing, sign-in state, and external **Account Info** pages stay 100% genuine. One click on **Restore real display** (or disabling/uninstalling) reverts everything immediately.
 
-当前页面里，插件直接改已登录的侧栏启动器和账号卡。宿主若另行读取 `accountDisplayMask`，两边用的是同一套昵称和头像。声明的宿主范围是 `engines.dsh`：`>=0.2.2-rc.5`。
-
-## 开发与打包
-
-需要 Node.js 22 或 24，以及 pnpm 11。
-
-```bash
-pnpm install
-pnpm test
-pnpm run build
+```mermaid
+flowchart LR
+    S["Settings → Display Identity<br/>Toggle · Nickname (1–32 chars) · Square Avatar (≤128px)"] --> P["Current DSH Profile<br/>Auto-save (300ms) · No plugin restart"]
+    P --> UI1["Sidebar Account Launcher<br/>Expanded: Avatar + Nickname · Collapsed: Avatar only"]
+    P --> UI2["Settings Account Card<br/>Masked display · Zero platform avatar requests"]
+    REAL["Real Account Data (Untouched)<br/>Balance · Usage · Billing · Sign-in · Platform Pages"] -. "Preserved 100%" .-> UI2
 ```
 
-`pnpm run build` 先用 `tsc` 生成宿主入口 `lib/host/`，再用 tsdown 打出浏览器入口 `lib/client/index.js`。安装和打包都使用这份 `lib/`。
+---
 
-打成本地安装包：
+## 📸 Screenshots
 
+<div align="center">
+  <img src="./assets/screenshots/en/02-sidebar-masked.png" alt="Display Identity — Live Masked Sidebar Launcher" width="100%" />
+  <p><sub><strong>Live Masked Sidebar Launcher</strong> — your local nickname and picture replace the bottom-left account launcher cleanly during screen shares and demos</sub></p>
+</div>
+
+---
+
+## 📊 Comparison
+
+| Capability | Display Identity | Browser Blur Extensions / DevTools | Switching to a Burner Account |
+| :--- | :---: | :---: | :---: |
+| **Works Natively on DSH Desktop & Web** | ✅ Shared profile config | ❌ Browser-only; breaks on reload | ⚠️ Separate workspaces |
+| **Clean Native Look (No Blur Boxes)** | ✅ Custom nickname + crisp ≤128px avatar | ❌ Ugly blurred rectangles | ✅ |
+| **Stops Platform Avatar Network Fetches** | ✅ Zero platform avatar requests | ❌ Real image still loads first | ✅ |
+| **Keeps Real Balance, Usage & Sessions** | ✅ 100% unchanged + 1-click restore | ✅ | ❌ Re-top-up & lose history |
+| **Zero-Restart Live Toggle & Auto-Save** | ✅ 300ms auto-save; instant UI switch | ❌ Manual re-apply | ❌ Sign out / sign in every time |
+
+---
+
+## 🚀 Quick Start
+
+> **New to DeepSeek Harness?** Start Web with `npx @deepseek-ai/dsh web` (Node.js 22 or 24). Always install via `dsh plugin add` (not `pnpm add`). For Desktop, quit the app completely before installing with `--profile desktop`.
+
+### Option 1: Direct GitHub Install (Recommended — prebuilt `lib/` included)
 ```bash
-pnpm run build
-pnpm pack
+# 1. Install directly from GitHub into DeepSeek Harness
+dsh plugin --profile web add github:sysusicily/local-display-identity
+
+# 2. Launch DSH Web (or restart DSH Desktop)
+dsh web
+```
+Open **Settings → Display identity** (right after **Account**), enter a nickname, optionally pick a picture, and switch **Use display identity** on.
+
+### Option 2: Zero-CLI Install via DSH UI
+1. Open **Plugins → Add Plugin** in the DSH left sidebar.
+2. Paste `https://github.com/sysusicily/local-display-identity` and click **Install**.
+3. Configure in **Settings → Display identity**.
+
+### Option 3: From Source (Local Development)
+```bash
+git clone https://github.com/sysusicily/local-display-identity.git
+cd local-display-identity
+pnpm install && pnpm run build
+dsh plugin --profile web add "$(pwd)"
 ```
 
-产物是当前目录下的 `local-display-identity-0.0.2.tgz`。
+---
 
-## 安装
+## ⚙️ Behavior Details & Architecture
 
-用宿主的 `dsh plugin add` 安装。`pnpm add` 只会放进 `node_modules`，不会启用插件。下面的命令在 harness 仓库根目录执行；本机已有 `dsh` 时，把 `pnpm dsh` 换成 `dsh`。
+- **Off by default**: Until turned on (requires a non-empty nickname), DSH displays your normal platform profile.
+- **Signed out**: Sidebar keeps its signed-out appearance while the Settings section stays editable ahead of time.
+- **Host integration**: Updates the signed-in sidebar launcher and account card directly and exposes the same values via `accountDisplayMask` (`engines.dsh: >=0.2.2-rc.5`).
 
-从源码目录安装（先在本仓库 `pnpm run build`）：
+<details>
+<summary><strong>🏗️ Project Structure, Local Build, Uninstall & Publishing</strong></summary>
 
-```bash
-pnpm dsh plugin --profile <profile> add /path/to/local-display-identity
+```text
+local-display-identity/
+├── src/
+│   ├── shared/   # Nickname validation, avatar square-crop/size limits & mask helpers
+│   ├── host/     # Cordis Host entry & profile config persistence
+│   └── client/   # Settings UI, live sidebar preview, DOM surface mask & i18n copy
+├── locale/       # Bilingual en.json / zh.json dictionaries
+├── tests/        # Vitest unit & React Testing Library component tests
+└── scripts/      # submit-market.sh
 ```
 
-从打包文件安装：
-
 ```bash
-pnpm dsh plugin --profile <profile> add /path/to/local-display-identity-0.0.2.tgz
+# Development & packing (Node 22/24, pnpm 11)
+pnpm test && pnpm run build && pnpm pack   # Creates ./local-display-identity-0.0.2.tgz
+
+# Uninstall (reverts to real platform profile immediately)
+dsh plugin --profile <profile> remove @local/display-identity
+
+# Submit to dsh-market (category: identity; requires gh auth login & committed lib/)
+./scripts/submit-market.sh --dry-run
+./scripts/submit-market.sh
 ```
 
-Web 常用 profile 名自定，装完后启动：
+</details>
 
-```bash
-pnpm dsh web
-```
+---
 
-Desktop 的 profile 是 `desktop`。先启动一次并完全退出，再 `plugin add`，然后重新打开。应用正在运行时不要安装或卸载。
+## 🗺️ Roadmap
 
-卸载：
+- [x] Zero-restart local nickname & ≤128px square avatar mask for sidebar and account card
+- [x] Live real-size sidebar preview, 300ms auto-save & 1-click **Restore real display**
+- [x] Desktop & Web profile parity with zero platform avatar fetches while active
+- [ ] Quick privacy-mode toggle shortcut in sidebar / command palette
+- [ ] Multiple saved display presets (e.g. "Livestream", "Client Demo")
 
-```bash
-pnpm dsh plugin --profile <profile> remove @local/display-identity
-```
+See the [open issues](https://github.com/sysusicily/local-display-identity/issues) for a full list of proposed features and known issues.
 
-改完源码后重新 `pnpm run build`。目录安装重启 Web 或重开 Desktop 即可；用过 `.tgz` 的，需要重新 `pnpm pack` 再 `add`。
+---
 
-## 收录进 dsh-market
+## 🤝 Contributing
 
-目录在 [awesome-dsh-plugin/awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)，一个插件一个 YAML 文件。合并后网站、`index.json` 和 dsh-market 会读到这份目录，通常一天内。`scripts/submit-market.sh` 检查清单、fork、写条目、推送并开 PR。条目是 `data/plugins/sysusicily__local-display-identity.yml`。GitHub 仓库名是 `local-display-identity`，包名是 `@local/display-identity`。
+Contributions are welcome and greatly appreciated!
 
-```bash
-./scripts/submit-market.sh --dry-run   # 只检查并打印条目，不碰远端
-./scripts/submit-market.sh             # 正式提交（会先确认）
-./scripts/submit-market.sh -y          # 跳过确认
-```
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feat/amazing-feature`)
+3. Run `pnpm test && pnpm run build` (commit updated `lib/` with source edits)
+4. Commit your changes (`git commit -m 'feat: add amazing feature'`)
+5. Push to the branch (`git push origin feat/amazing-feature`) and open a Pull Request
 
-前置是 `gh auth login`。默认分类是 `identity`，仓库 owner 是 `sysusicily`。脚本会给仓库补 `dsh-plugin` topic。评审看的是 GitHub 上的 `main`：先 `pnpm run build`，把 `lib/` 提交并推送，再跑脚本。
+---
 
-收录要求：`package.json` 声明 `dsh.bundle`，仓库创建满 1 天，带 `dsh-plugin` topic，描述只说功能。图标用 GitHub 托管的 png、jpg、jpeg 或 webp。需要图标时先 `rsvg-convert -w 180 -h 180 icon.svg -o assets/icon-180.png` 并提交，再用 `ICON=https://raw.githubusercontent.com/sysusicily/local-display-identity/main/assets/icon-180.png ./scripts/submit-market.sh`。截图放在仓库根的 `screenshots.json`，列 1–8 个相对路径，市场会自己读。
+## 📄 License
+
+Distributed under the [Apache License 2.0](./LICENSE).
+
+---
+
+<div align="center">
+  If <strong>Display Identity</strong> keeps your screen shares stress-free, please consider giving it a ⭐️ on GitHub!
+</div>

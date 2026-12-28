@@ -3,7 +3,7 @@
   "version": "0.0.2",
   "private": true,
   "description": "Local nickname and picture for the sidebar account launcher and the settings account card.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "icon": "./icon.svg",
   "main": "./lib/host/index.js",
