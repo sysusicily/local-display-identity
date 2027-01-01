@@ -71,7 +71,7 @@ flowchart LR
 
 ### Option 1: Install from npm (Recommended — supports version list & updates in DSH UI)
 ```bash
-# 1. Install by package name into DeepSeek Harness
+# 1. Install by package name into DeepSeek Harness (recommended with scope; unscoped `local-display-identity` also works)
 dsh plugin --profile web add @sysusicily/local-display-identity
 
 # 2. Launch DSH Web (or restart DSH Desktop)
@@ -86,7 +86,7 @@ dsh plugin --profile web add github:sysusicily/local-display-identity
 
 ### Option 3: Zero-CLI Install via DSH UI
 1. Open **Plugins → Add Plugin** in the DSH left sidebar.
-2. Search/enter `@sysusicily/local-display-identity` (or paste `https://github.com/sysusicily/local-display-identity`) and click **Install**.
+2. Search/enter `@sysusicily/local-display-identity` (or `local-display-identity` / `https://github.com/sysusicily/local-display-identity`) and click **Install**.
 3. Configure in **Settings → Display identity**.
 
 ### Option 4: From Source (Local Development)
@@ -126,7 +126,7 @@ pnpm test && pnpm run build && pnpm pack
 # Uninstall (reverts to real platform profile immediately)
 dsh plugin --profile <profile> remove @sysusicily/local-display-identity
 
-# Publish to npm (auto-bumps patch version, typechecks, tests, builds, and publishes)
+# Publish to npm (auto-bumps patch version, typechecks, tests, builds, and publishes both scoped & unscoped packages)
 ./scripts/publish-npm.sh
 
 # Submit to dsh-market (category: identity; requires gh auth login & committed lib/)

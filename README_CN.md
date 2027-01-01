@@ -71,7 +71,7 @@ flowchart LR
 
 ### 方式 1：npm 包名直装（推荐，支持在 DSH 插件页查看版本与更新）
 ```bash
-# 1. 按包名安装到 DeepSeek Harness
+# 1. 按包名安装到 DeepSeek Harness（推荐带 scope，不带 scope 的 `local-display-identity` 也可安装）
 dsh plugin --profile web add @sysusicily/local-display-identity
 
 # 2. 启动 DSH Web（桌面端请重启 App）
@@ -86,7 +86,7 @@ dsh plugin --profile web add github:sysusicily/local-display-identity
 
 ### 方式 3：DSH 图形界面零命令行安装
 1. 在 DSH 左侧栏点击 **插件 → 添加插件**。
-2. 输入 `@sysusicily/local-display-identity`（或粘贴 `https://github.com/sysusicily/local-display-identity`）并点击 **安装**。
+2. 输入 `@sysusicily/local-display-identity`（或 `local-display-identity` / `https://github.com/sysusicily/local-display-identity`）并点击 **安装**。
 3. 前往 **设置 → 展示身份** 完成配置。
 
 ### 方式 4：从源码本地构建安装
@@ -126,7 +126,7 @@ pnpm test && pnpm run build && pnpm pack
 # 卸载（立即恢复真实平台显示）
 dsh plugin --profile <profile> remove @sysusicily/local-display-identity
 
-# 一键发布到 npm（自动递增 patch 版本、类型检查、测试、构建并推送）
+# 一键发布到 npm（自动递增 patch 版本、类型检查、测试、构建，并同步推送带 scope 主包与无 scope 兼容包）
 ./scripts/publish-npm.sh
 
 # 收录进 dsh-market（默认分类 identity；前置 gh auth login 并提交 lib/）
