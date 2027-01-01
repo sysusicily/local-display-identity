@@ -13,7 +13,7 @@ export const name = 'display-identity'
 
 /** Volatile profile fields. Editing them does not restart the plugin. */
 export const Config = z.object({
-  enabled: z.boolean().default(false).volatile(),
+  enabled: z.boolean().default(true).volatile(),
   name: z.string().default('').volatile(),
   avatar: z.string().max(AVATAR_MAX_LENGTH).pattern(AVATAR_DATA_URL).default('').volatile(),
 })

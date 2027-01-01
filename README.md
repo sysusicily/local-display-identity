@@ -101,7 +101,7 @@ dsh plugin --profile web add "$(pwd)"
 
 ## ⚙️ Behavior Details & Architecture
 
-- **Off by default**: Until turned on (requires a non-empty nickname), DSH displays your normal platform profile.
+- **On by default**: Enabled out of the box and activates automatically as soon as a non-empty nickname is saved (while empty, DSH continues showing your normal platform profile).
 - **Signed out**: Sidebar keeps its signed-out appearance while the Settings section stays editable ahead of time.
 - **Host integration**: Updates the signed-in sidebar launcher and account card directly and exposes the same values via `accountDisplayMask` (`engines.dsh: >=0.2.2-rc.5`).
 
