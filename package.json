@@ -1,6 +1,6 @@
 {
   "name": "@sysusicily/local-display-identity",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Local nickname and picture for the sidebar account launcher and the settings account card.",
   "license": "Apache-2.0",
   "repository": {
