@@ -13,7 +13,7 @@
   <p>
     <a href="https://github.com/sysusicily/local-display-identity/stargazers"><img src="https://img.shields.io/github/stars/sysusicily/local-display-identity?style=flat-square" alt="Stars" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-11654f?style=flat-square" alt="License: Apache-2.0" /></a>
-    <a href="https://github.com/sysusicily/local-display-identity/releases"><img src="https://img.shields.io/badge/version-0.0.2-0f8a6c?style=flat-square" alt="Version 0.0.2" /></a>
+    <a href="https://www.npmjs.com/package/@sysusicily/local-display-identity"><img src="https://img.shields.io/npm/v/@sysusicily/local-display-identity?style=flat-square&color=0f8a6c" alt="npm version" /></a>
     <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.5-3b5bdb?style=flat-square" alt="DSH >= 0.2.2-rc.5" />
     <img src="https://img.shields.io/badge/免重启-实时生效-7c3aed?style=flat-square" alt="免重启实时生效" />
   </p>
@@ -27,7 +27,7 @@
 
 ## ✨ 为什么选择展示身份？
 
-给别人演示、录教程或直播 **DeepSeek Harness (`dsh`)** 时，最怕屏幕左下角暴露真实姓名、手机号或私人头像。**展示身份 (`@local/display-identity`)** 用最干净的方式解决：
+给别人演示、录教程或直播 **DeepSeek Harness (`dsh`)** 时，最怕屏幕左下角暴露真实姓名、手机号或私人头像。**展示身份 (`@sysusicily/local-display-identity`)** 用最干净的方式解决：
 
 - ⚡ **免重启实时切换**：在「设置 → 展示身份」里拨动开关，侧栏账号启动器与账号身份卡瞬间切换，Desktop 客户端与 Web 端共用同一份配置。
 - 🖼️ **自然原生观感（告别丑陋马赛克）**：自定义 1–32 字单行昵称（停输 300ms 自动保存）与可选 PNG/JPEG/WebP 头像（自动裁为 ≤128px 正方形），自带真实尺寸侧栏预览（行高 `44px`、头像 `24px`、昵称 `14px`）。
@@ -69,22 +69,27 @@ flowchart LR
 
 > **还没装 DeepSeek Harness？** 在 Node.js 22 或 24 下运行 `npx @deepseek-ai/dsh web` 启动 Web 工作台。请务必用 `dsh plugin add` 安装（`pnpm add` 不会启用插件）。Desktop 端请先完全退出应用再以 `--profile desktop` 安装。
 
-### 方式 1：GitHub 一行直装（推荐，仓库已含预构建 `lib/`）
+### 方式 1：npm 包名直装（推荐，支持在 DSH 插件页查看版本与更新）
 ```bash
-# 1. 从 GitHub 直接安装到 DeepSeek Harness
-dsh plugin --profile web add github:sysusicily/local-display-identity
+# 1. 按包名安装到 DeepSeek Harness
+dsh plugin --profile web add @sysusicily/local-display-identity
 
 # 2. 启动 DSH Web（桌面端请重启 App）
 dsh web
 ```
 打开 **设置 → 展示身份**（位于「账号」之后），填写昵称与可选头像，打开「使用展示身份」即可立即生效。
 
-### 方式 2：DSH 图形界面零命令行安装
+### 方式 2：GitHub 直装（仓库已含预构建 `lib/`）
+```bash
+dsh plugin --profile web add github:sysusicily/local-display-identity
+```
+
+### 方式 3：DSH 图形界面零命令行安装
 1. 在 DSH 左侧栏点击 **插件 → 添加插件**。
-2. 粘贴 `https://github.com/sysusicily/local-display-identity` 并点击 **安装**。
+2. 输入 `@sysusicily/local-display-identity`（或粘贴 `https://github.com/sysusicily/local-display-identity`）并点击 **安装**。
 3. 前往 **设置 → 展示身份** 完成配置。
 
-### 方式 3：从源码本地构建安装
+### 方式 4：从源码本地构建安装
 ```bash
 git clone https://github.com/sysusicily/local-display-identity.git
 cd local-display-identity
@@ -111,15 +116,18 @@ local-display-identity/
 │   └── client/   # 设置分区 UI、侧栏预览、页面遮罩挂载与双语文案
 ├── locale/       # 中英双语字典（zh.json / en.json）
 ├── tests/        # Vitest 单元测试与 React Testing Library 组件测试
-└── scripts/      # submit-market.sh
+└── scripts/      # publish-npm.sh, submit-market.sh
 ```
 
 ```bash
 # 本地开发与打包（Node 22/24, pnpm 11）
-pnpm test && pnpm run build && pnpm pack   # 生成 ./local-display-identity-0.0.2.tgz
+pnpm test && pnpm run build && pnpm pack
 
 # 卸载（立即恢复真实平台显示）
-dsh plugin --profile <profile> remove @local/display-identity
+dsh plugin --profile <profile> remove @sysusicily/local-display-identity
+
+# 一键发布到 npm（自动递增 patch 版本、类型检查、测试、构建并推送）
+./scripts/publish-npm.sh
 
 # 收录进 dsh-market（默认分类 identity；前置 gh auth login 并提交 lib/）
 ./scripts/submit-market.sh --dry-run

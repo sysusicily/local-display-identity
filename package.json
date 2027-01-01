@@ -1,9 +1,19 @@
 {
-  "name": "@local/display-identity",
+  "name": "@sysusicily/local-display-identity",
   "version": "0.0.2",
-  "private": true,
   "description": "Local nickname and picture for the sidebar account launcher and the settings account card.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sysusicily/local-display-identity.git"
+  },
+  "homepage": "https://github.com/sysusicily/local-display-identity#readme",
+  "bugs": {
+    "url": "https://github.com/sysusicily/local-display-identity/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "icon": "./icon.svg",
   "main": "./lib/host/index.js",
@@ -47,7 +57,10 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && tsdown",
-    "test": "vitest run"
+    "clean": "rm -rf lib",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "*",

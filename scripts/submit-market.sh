@@ -23,7 +23,7 @@ set -euo pipefail
 OWNER="${PLUGIN_OWNER:-sysusicily}"
 REPO="${PLUGIN_REPO:-local-display-identity}"
 # 条目用 GitHub 仓库名；清单检查用带 scope 的包名。
-PKG_NAME="${PKG_NAME:-@local/display-identity}"
+PKG_NAME="${PKG_NAME:-@sysusicily/local-display-identity}"
 UPSTREAM="${UPSTREAM:-awesome-dsh-plugin/awesome-dsh-plugin}"
 CATEGORY="${CATEGORY:-identity}"
 ICON="${ICON:-}"

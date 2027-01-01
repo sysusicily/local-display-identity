@@ -17,7 +17,7 @@ it('uses the English title Display identity', () => {
     engines?: { dsh?: string }
     peerDependencies?: Record<string, string>
   }
-  expect(manifest.name).toBe('@local/display-identity')
+  expect(manifest.name).toBe('@sysusicily/local-display-identity')
   expect(manifest.dsh.bundle.patch).toBe('./cordis.patch.yml')
   expect(manifest.dsh.client).toMatchObject({ platform: 'web', immediately: true })
   expect(manifest.dsh.client.inject).toContain('@deepseek-ai/dsh-client-ui-settings-general')
@@ -28,7 +28,7 @@ it('uses the English title Display identity', () => {
   })
   const patch = readFileSync('cordis.patch.yml', 'utf8')
   expect(patch).toContain('id: display-identity')
-  expect(patch).toContain("name: '@local/display-identity'")
+  expect(patch).toContain("name: '@sysusicily/local-display-identity'")
 })
 
 it('publishes the accepted mask and removes it when the plugin stops', () => {

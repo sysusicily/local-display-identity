@@ -13,7 +13,7 @@
   <p>
     <a href="https://github.com/sysusicily/local-display-identity/stargazers"><img src="https://img.shields.io/github/stars/sysusicily/local-display-identity?style=flat-square" alt="Stars" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-11654f?style=flat-square" alt="License: Apache-2.0" /></a>
-    <a href="https://github.com/sysusicily/local-display-identity/releases"><img src="https://img.shields.io/badge/version-0.0.2-0f8a6c?style=flat-square" alt="Version 0.0.2" /></a>
+    <a href="https://www.npmjs.com/package/@sysusicily/local-display-identity"><img src="https://img.shields.io/npm/v/@sysusicily/local-display-identity?style=flat-square&color=0f8a6c" alt="npm version" /></a>
     <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.5-3b5bdb?style=flat-square" alt="DSH >= 0.2.2-rc.5" />
     <img src="https://img.shields.io/badge/Zero_Restart-Live_Toggle-7c3aed?style=flat-square" alt="Zero Restart Live Toggle" />
   </p>
@@ -27,7 +27,7 @@
 
 ## ✨ Why Display Identity?
 
-Recording tutorials, presenting on Zoom, or streaming **DeepSeek Harness (DSH)** shouldn't leak your real name, phone number, or personal avatar. **Display Identity (`@local/display-identity`)** solves this cleanly:
+Recording tutorials, presenting on Zoom, or streaming **DeepSeek Harness (DSH)** shouldn't leak your real name, phone number, or personal avatar. **Display Identity (`@sysusicily/local-display-identity`)** solves this cleanly:
 
 - ⚡ **Live Zero-Restart Toggle**: Flip **Use display identity** under **Settings → Display identity** to mask both the sidebar account launcher and Settings account card instantly—shared across Desktop and Web.
 - 🖼️ **Native Look, Not Ugly Blur Boxes**: Set any single-line nickname (1–32 chars, auto-saves 300ms after typing) and optional PNG/JPEG/WebP avatar (auto-cropped to ≤128px square) with a real-size sidebar preview (`44px` row, `24px` avatar, `14px` text).
@@ -69,22 +69,27 @@ flowchart LR
 
 > **New to DeepSeek Harness?** Start Web with `npx @deepseek-ai/dsh web` (Node.js 22 or 24). Always install via `dsh plugin add` (not `pnpm add`). For Desktop, quit the app completely before installing with `--profile desktop`.
 
-### Option 1: Direct GitHub Install (Recommended — prebuilt `lib/` included)
+### Option 1: Install from npm (Recommended — supports version list & updates in DSH UI)
 ```bash
-# 1. Install directly from GitHub into DeepSeek Harness
-dsh plugin --profile web add github:sysusicily/local-display-identity
+# 1. Install by package name into DeepSeek Harness
+dsh plugin --profile web add @sysusicily/local-display-identity
 
 # 2. Launch DSH Web (or restart DSH Desktop)
 dsh web
 ```
 Open **Settings → Display identity** (right after **Account**), enter a nickname, optionally pick a picture, and switch **Use display identity** on.
 
-### Option 2: Zero-CLI Install via DSH UI
+### Option 2: Direct GitHub Install (prebuilt `lib/` included)
+```bash
+dsh plugin --profile web add github:sysusicily/local-display-identity
+```
+
+### Option 3: Zero-CLI Install via DSH UI
 1. Open **Plugins → Add Plugin** in the DSH left sidebar.
-2. Paste `https://github.com/sysusicily/local-display-identity` and click **Install**.
+2. Search/enter `@sysusicily/local-display-identity` (or paste `https://github.com/sysusicily/local-display-identity`) and click **Install**.
 3. Configure in **Settings → Display identity**.
 
-### Option 3: From Source (Local Development)
+### Option 4: From Source (Local Development)
 ```bash
 git clone https://github.com/sysusicily/local-display-identity.git
 cd local-display-identity
@@ -111,15 +116,18 @@ local-display-identity/
 │   └── client/   # Settings UI, live sidebar preview, DOM surface mask & i18n copy
 ├── locale/       # Bilingual en.json / zh.json dictionaries
 ├── tests/        # Vitest unit & React Testing Library component tests
-└── scripts/      # submit-market.sh
+└── scripts/      # publish-npm.sh, submit-market.sh
 ```
 
 ```bash
 # Development & packing (Node 22/24, pnpm 11)
-pnpm test && pnpm run build && pnpm pack   # Creates ./local-display-identity-0.0.2.tgz
+pnpm test && pnpm run build && pnpm pack
 
 # Uninstall (reverts to real platform profile immediately)
-dsh plugin --profile <profile> remove @local/display-identity
+dsh plugin --profile <profile> remove @sysusicily/local-display-identity
+
+# Publish to npm (auto-bumps patch version, typechecks, tests, builds, and publishes)
+./scripts/publish-npm.sh
 
 # Submit to dsh-market (category: identity; requires gh auth login & committed lib/)
 ./scripts/submit-market.sh --dry-run
