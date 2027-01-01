@@ -63,3 +63,10 @@ it('keeps the section editable and reports an invalid picture beside the control
   fireEvent.click(screen.getByRole('button', { name: en.restore }))
   expect(actions.restore).toHaveBeenCalledOnce()
 })
+
+it('gives switch and button rules higher specificity than the button reset', async () => {
+  const { sectionCss } = await import('../src/client/styles.ts')
+  expect(sectionCss).toContain('.display-identity .display-identity-switch {')
+  expect(sectionCss).toContain('.display-identity .display-identity-choice,')
+  expect(sectionCss).toContain('.display-identity .display-identity-text {')
+})
